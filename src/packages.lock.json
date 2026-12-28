@@ -45,13 +45,14 @@
       },
       "Microsoft.Agents.A365.Notifications": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "TQPL1Gi5+6kEEcmLbpFt1LcaANCTOPkTA2BRnF46zjq5UaHQdW3uouziPzzYCqy8od7K3ikgt/KzEFtFLGhBoA==",
+        "requested": "[3.0.0, )",
+        "resolved": "3.0.0",
+        "contentHash": "RtiIVqfUEQCN6vBIeVqjux/AgQr+V9Nn0TKnQSh2IBRf24+5TfW/knUVv84/2ExTB32pvRqSI8630sqXA1VNhg==",
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Microsoft.Agents.Builder": "1.4.83"
+          "Microsoft.Agents.Builder": "1.4.83",
+          "Microsoft.Bcl.Memory": "10.0.4"
         }
       },
       "Microsoft.Agents.A365.Observability.Extensions.AgentFramework": {
