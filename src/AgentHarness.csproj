@@ -19,26 +19,26 @@
 		<PackageReference Include="AdaptiveCards" Version="3.1.0" />
 		<PackageReference Include="Azure.AI.OpenAI" Version="2.9.0-beta.1" />
 		<PackageReference Include="Azure.Identity" Version="1.21.0" />
-		<PackageReference Include="Microsoft.Agents.AI" Version="1.10.0" />
-		<PackageReference Include="Microsoft.Agents.Authentication.Msal" Version="1.5.184" />
-		<PackageReference Include="Microsoft.Agents.Hosting.AspNetCore" Version="1.5.184" />
-		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.7.0" />
-		<PackageReference Include="Microsoft.Identity.Web" Version="4.13.2" />
-		<PackageReference Include="Microsoft.Identity.Web.AgentIdentities" Version="4.13.2" />
+		<PackageReference Include="Microsoft.Agents.AI" Version="1.29.0" />
+		<PackageReference Include="Microsoft.Agents.Authentication.Msal" Version="1.10.90" />
+		<PackageReference Include="Microsoft.Agents.Hosting.AspNetCore" Version="1.10.90" />
+		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.1" />
+		<PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
+		<PackageReference Include="Microsoft.Identity.Web.AgentIdentities" Version="4.19.0" />
 		<!-- Override transitive vulnerable 10.0.7; CVE-2026-84008 fixed in 10.0.13. -->
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
 		<!-- AgentIdentities brings 10.0.7; pin the XML assembly to its fixed release. -->
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" NoWarn="NU1510" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" NoWarn="NU1510" />
 
 		<!-- Telemetry Packages -->
 		<PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.*" />
-		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.7.0" />
-		<PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.7.0" />
-		<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.16.0" />
-		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.16.0" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.15.2" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.15.1" />
-		<PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.15.1" />
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
+		<PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.11.1" />
+		<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+		<PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+		<PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
+		<PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
+		<PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
 	</ItemGroup>
 
 	<ItemGroup>
