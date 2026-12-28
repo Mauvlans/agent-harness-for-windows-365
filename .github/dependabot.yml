@@ -1,12 +1,23 @@
 version: 2
+# Grouped, minor/patch only. Major upgrades (for example a new .NET or Agent SDK major) are done by hand
+# with the full test suite and a live install check.
 updates:
   - package-ecosystem: nuget
     directory: /src
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
-  - package-ecosystem: github-actions
-    directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      nuget: { patterns: ["*"] }
   - package-ecosystem: docker
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
