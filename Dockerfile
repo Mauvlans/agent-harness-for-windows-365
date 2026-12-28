@@ -23,7 +23,7 @@ COPY container/appsettings.json /publish/appsettings.json
 RUN chmod -R u=rwX,go=rX /publish
 
 # Alpine-extra includes ICU/timezone data and BusyBox wget (health probe); no Node/SDK.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine-extra@sha256:3c7d55d04c67ac942591cc4a2b03f59477c13b904d2220be39264c235d8dbc93 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine-extra@sha256:94bb4a3886fabfaa6568994feefe2f87d4a12f9ff3886d73cc30b92ce58467f9 AS runtime
 RUN apk add --no-cache ffmpeg font-dejavu
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \
