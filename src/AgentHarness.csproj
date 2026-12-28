@@ -22,7 +22,7 @@
 		<PackageReference Include="Microsoft.Agents.AI" Version="1.10.0" />
 		<PackageReference Include="Microsoft.Agents.Authentication.Msal" Version="1.5.184" />
 		<PackageReference Include="Microsoft.Agents.Hosting.AspNetCore" Version="1.5.184" />
-		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.7.0" />
+		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
 		<PackageReference Include="Microsoft.Identity.Web" Version="4.13.2" />
 		<PackageReference Include="Microsoft.Identity.Web.AgentIdentities" Version="4.13.2" />
 		<!-- Override transitive vulnerable 10.0.7; CVE-2026-84008 fixed in 10.0.13. -->
