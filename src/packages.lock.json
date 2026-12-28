@@ -90,19 +90,20 @@
       },
       "Microsoft.Agents.A365.Tooling.Extensions.AgentFramework": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "MKhgMR5eIA+VRcXSPUFrt10vekpTfdOXFC1hqD6dJU+K0WBlPUJrmOluzEXpQHNjcXWV+LjTsZz7yFpA8LN7rg==",
+        "requested": "[3.0.0, )",
+        "resolved": "3.0.0",
+        "contentHash": "AXBVyx1ululhF1nmfz9uA2ksoOLhRd9CCUggKOfrt+N1dAXtd9i+g3jvWHhwBsvv62mW//IgihIu6XXQeVYurQ==",
         "dependencies": {
           "Azure.AI.OpenAI": "2.7.0-beta.2",
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Microsoft.Agents.A365.Tooling": "1.0.0",
+          "Microsoft.Agents.A365.Tooling": "3.0.0",
           "Microsoft.Agents.AI": "1.1.0",
           "Microsoft.Agents.Authentication.Msal": "1.4.83",
           "Microsoft.Agents.Builder": "1.4.83",
           "Microsoft.Agents.Hosting.AspNetCore": "1.4.83",
-          "Microsoft.Extensions.AI": "10.2.0",
+          "Microsoft.Bcl.Memory": "10.0.4",
+          "Microsoft.Extensions.AI": "10.4.0",
           "Microsoft.Extensions.AI.AzureAIInference": "10.0.0-preview.1.25559.3",
           "Microsoft.Extensions.AI.OpenAI": "10.0.1-preview.1.25571.5",
           "ModelContextProtocol.Core": "0.2.0-preview.3",
@@ -351,27 +352,29 @@
       },
       "Microsoft.Agents.A365.Runtime": {
         "type": "Transitive",
-        "resolved": "1.0.0",
-        "contentHash": "3v3Va046g1B1IY8Mum0d7H1ZaviejBMQBhhSOGU9Vfk/VlTCM14MRLQ3/jcPktS+8NAiqOiHD5BGiVbcKRXQIw==",
+        "resolved": "3.0.0",
+        "contentHash": "kMIgByIr3oLnF2unCs+LYulOJsKJi5p0PpTClGOm54oEnrP1QnYOroNrvqCzkG6srbBoqggIwoDRBd0vh4KosA==",
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
           "Microsoft.Agents.Authentication.Msal": "1.4.83",
           "Microsoft.Agents.Builder": "1.4.83",
-          "Microsoft.Agents.Hosting.AspNetCore": "1.4.83"
+          "Microsoft.Agents.Hosting.AspNetCore": "1.4.83",
+          "Microsoft.Bcl.Memory": "10.0.4"
         }
       },
       "Microsoft.Agents.A365.Tooling": {
         "type": "Transitive",
-        "resolved": "1.0.0",
-        "contentHash": "p4zwgQMFGKm8U2qwD6MzHZH/Bvfvyfb1sr7ls3/+uMP5PeNW6nfIDc5vU4IutOwRm6l6iky4SaAOrbhA5GZEcg==",
+        "resolved": "3.0.0",
+        "contentHash": "2IoS91ANmO2rm3A59nbzDE66/nHLMpezkk52nEk/LFZCb96J/h881JVsgGNlvAxOTYkS+v8lG3qusyHnehO+rA==",
         "dependencies": {
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
-          "Microsoft.Agents.A365.Runtime": "1.0.0",
+          "Microsoft.Agents.A365.Runtime": "3.0.0",
           "Microsoft.Agents.Authentication.Msal": "1.4.83",
           "Microsoft.Agents.Builder": "1.4.83",
           "Microsoft.Agents.Hosting.AspNetCore": "1.4.83",
+          "Microsoft.Bcl.Memory": "10.0.4",
           "ModelContextProtocol.Core": "0.2.0-preview.3"
         }
       },
