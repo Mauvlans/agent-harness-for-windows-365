@@ -56,12 +56,12 @@
       },
       "Microsoft.Agents.A365.Observability.Extensions.AgentFramework": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "woFCLQLjO2zQ6vhRCmluKTufl6+DjXTTLtkj/nxDTfqB3Z0V9mzb9rR7r59F6Fg3CtEflONtj5xWSv5W6sVByw==",
+        "requested": "[2.0.0, )",
+        "resolved": "2.0.0",
+        "contentHash": "rDQfZp2jD5T71HOYevybhvxHUrIKp5Ubq36eAIk1ZalQ/HlklRCWJzShsw0opt+b2HjSWkJU4mU66CQLl+/Maw==",
         "dependencies": {
           "Azure.Core": "1.50.0",
-          "Microsoft.Agents.A365.Observability.Runtime": "1.0.0",
+          "Microsoft.Agents.A365.Observability.Runtime": "2.0.0",
           "OpenTelemetry": "1.15.3",
           "OpenTelemetry.Exporter.Console": "1.15.3",
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.15.3",
@@ -338,8 +338,8 @@
       },
       "Microsoft.Agents.A365.Observability.Runtime": {
         "type": "Transitive",
-        "resolved": "1.0.0",
-        "contentHash": "rtaBPSAtnm5BJDvB5nQDYbfFZfKYjCOM1YBefjwzI9t0YEAiHUTaQZBwyedWcBAVZxnRikMoZ5OAh6c+k6zMkQ==",
+        "resolved": "2.0.0",
+        "contentHash": "ugZuO6RLXLwzfGK48Wa/BgIoZF05A1cf6b+GY9gUqCUnM/FkoHWIzDu5OjS+xif9Py98BXrFlyNmH2zGNwX1jg==",
         "dependencies": {
           "Azure.Core": "1.50.0",
           "OpenTelemetry": "1.15.3",
