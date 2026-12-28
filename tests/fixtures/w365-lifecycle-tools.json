@@ -1,0 +1,92 @@
+[
+  {
+    "name": "mcp_W365ComputerUse_EndSession",
+    "description": "Ends the specified W365 Computer Use session and releases its Cloud PC resources. Pass the sessionId returned by mcp_W365ComputerUse_StartSession.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "The W365 sessionId returned by mcp_W365ComputerUse_StartSession."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "annotations": null
+  },
+  {
+    "name": "mcp_W365ComputerUse_GetSessionDetails",
+    "description": "Returns metadata for one W365 Computer Use session identified by sessionId. Pass the sessionId returned by mcp_W365ComputerUse_StartSession. Does not list multiple sessions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "The W365 sessionId returned by mcp_W365ComputerUse_StartSession."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "annotations": null
+  },
+  {
+    "name": "mcp_W365ComputerUse_StartSession",
+    "description": "Starts a W365 Computer Use session and returns a sessionId. Always call this tool first before any remote W365 operation. Pass the returned sessionId to every remote tool call and to mcp_W365ComputerUse_EndSession when done.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sessionKind": {
+          "type": "string",
+          "enum": [
+            "local",
+            "human",
+            "agentic"
+          ],
+          "description": "Optional; omit unless a specific session kind is required, because it is not available in every environment. Omitting it starts the default session. local: any user, no auxiliary authorization. human: human users; forwards the caller's x-ms-authorization-auxiliary header if supplied, and returns awaitingHumanLogin with a connectivityUrl the human must open to sign in promptly before remote tools work. agentic: agent users. Null is rejected."
+        },
+        "sessionProperties": {
+          "type": "object",
+          "description": "Optional session properties forwarded to W365, with or without sessionKind. displayWidth, displayHeight, and browserMode are validated; up to 10 other properties (names: letters, digits, underscores, starting with a letter, at most 64 characters; values: strings of at most 256 characters, numbers, or booleans; at most 2048 bytes in total) are passed through to W365 unchanged.",
+          "properties": {
+            "displayWidth": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional display width in pixels; a positive integer."
+            },
+            "displayHeight": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional display height in pixels; a positive integer."
+            },
+            "browserMode": {
+              "type": "string",
+              "enum": [
+                "chromium",
+                "legacy"
+              ],
+              "description": "Optional browser mode for the session."
+            }
+          },
+          "maxProperties": 13,
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ],
+            "maxLength": 256
+          }
+        }
+      },
+      "required": []
+    },
+    "annotations": null
+  }
+]

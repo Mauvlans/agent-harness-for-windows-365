@@ -1,0 +1,31 @@
+# Default-deny build context. No workstation configuration, git, tools, or tests.
+**
+!Dockerfile
+!src/*.cs
+!src/**/*.cs
+!src/AgentHarness.csproj
+!src/packages.lock.json
+!src/ToolingManifest.json
+!src/wwwroot/**
+!container/appsettings.json
+!container/screenshare-sdk.sha256
+
+# Last-match exclusions also protect files under otherwise allowed wwwroot folders.
+**/bin/**
+**/obj/**
+**/node_modules/**
+**/.*/**
+**/.env*
+**/secrets/**
+**/*secrets*.json
+**/a365*.json
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.pubxml
+**/*.http
+**/*.bak
+**/appsettings*.json
+# Only this intentionally maintained, credential-free runtime template is permitted.
+!container/appsettings.json

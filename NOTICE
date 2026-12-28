@@ -1,0 +1,13 @@
+Agent Harness for Windows 365
+Copyright (c) 2026 Mauvtek (Adam Nichols). MIT License (see LICENSE).
+
+This project started from the Windows 365 for Agents playground agent sample:
+  https://github.com/microsoft/windows-365-for-agents (W365A-Playground-Agent, commit 5ba8194)
+  Copyright (c) Microsoft Corporation. MIT License.
+The sample's Microsoft Teams channel was removed; the browser workspace, session handling, recordings,
+presenter management and Azure installer were added in this project.
+
+src/wwwroot/vendor contains third-party files under their own licences, as noted in each file.
+
+Windows 365, Microsoft 365, Microsoft Entra, Azure and Agent 365 are trademarks of Microsoft Corporation.
+This project is not affiliated with or endorsed by Microsoft.

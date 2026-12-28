@@ -1,0 +1,12 @@
+{
+  "mcpServers": [
+    {
+      "mcpServerName": "mcp_W365ComputerUse",
+      "mcpServerUniqueName": "mcp_W365ComputerUse",
+      "url": "https://agent365.svc.cloud.microsoft/agents/servers/mcp_W365ComputerUse",
+      "scope": "Tools.ListInvoke.All",
+      "audience": "da81128c-e5b5-4f9e-8d89-50d906f107c5",
+      "publisher": "Microsoft"
+    }
+  ]
+}

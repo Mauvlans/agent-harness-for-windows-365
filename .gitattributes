@@ -1,0 +1,4 @@
+# Check out text files with LF everywhere, including Windows. The container build hashes and runs these
+# files byte-for-byte (sha256 manifests, shell scripts), so CRLF conversion breaks it. Binaries are
+# detected automatically and never converted.
+* text=auto eol=lf

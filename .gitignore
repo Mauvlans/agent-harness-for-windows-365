@@ -1,0 +1,32 @@
+# Generated files and secrets never belong in the Studio repository
+.DS_Store
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*a365.generated*.json
+**/a365.config.json
+**/appsettings.local.json
+**/appsettings.Development*.json
+**/appsettings.Production.json
+**/bin/
+**/obj/
+**/publish/
+*.db
+*.db-shm
+*.db-wal
+*.token
+*.http
+*.bak
+*.transcript
+*.pubxml
+node_modules/
+.hermes/
+.tmp/
+.cache/
+
+# Microsoft screen-share embed script: fetched and checksum-verified by scripts/fetch-vendor.sh, not redistributed
+src/wwwroot/vendor/screenshare-embed-1.0.0.js
+tests/fixtures/screenshare-embed-1.0.0.js
