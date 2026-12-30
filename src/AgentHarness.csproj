@@ -23,8 +23,10 @@
 		<PackageReference Include="Microsoft.Agents.Authentication.Msal" Version="1.5.184" />
 		<PackageReference Include="Microsoft.Agents.Hosting.AspNetCore" Version="1.5.184" />
 		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.7.0" />
-		<PackageReference Include="Microsoft.Identity.Web" Version="4.13.2" />
-		<PackageReference Include="Microsoft.Identity.Web.AgentIdentities" Version="4.13.2" />
+		<PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" />
+		<PackageReference Include="Microsoft.Identity.Web.AgentIdentities" Version="4.16.1" />
+		<!-- Microsoft.IdentityModel.Tokens brings 10.0.2; CVE-2026-128145 fixed in 10.0.16. -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<!-- Override transitive vulnerable 10.0.7; CVE-2026-84008 fixed in 10.0.13. -->
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
 		<!-- AgentIdentities brings 10.0.7; pin the XML assembly to its fixed release. -->
