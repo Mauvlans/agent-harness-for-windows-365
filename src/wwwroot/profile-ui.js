@@ -1,7 +1,9 @@
 // Presenter profile: theme, session preferences and saved prompts (Saved prompts page + the chips under the chat).
-import { el, icon, iconButton, confirmDialog } from "/shell.js?v=fluent-20261228-1";
+import { el, icon, iconButton, confirmDialog } from "/shell.js?v=fluent-20261230-1";
 export function setupProfiles({state,api,authorized,hasWriteAccess,text,render,applyTheme,go}) {
- const $=id=>document.getElementById(id);let profile=null,saving=false;
+ const $=id=>document.getElementById(id);let profile=null,saving=null;
+ // Settings edits made vs. edits saved or discarded; while they differ, redraws leave the form alone.
+ let edits=0,settled=0;
  const CHIPS=3;
  async function read() {
   const epoch=state.epoch;
@@ -26,9 +28,13 @@ export function setupProfiles({state,api,authorized,hasWriteAccess,text,render,a
   }catch{}
  }
  async function save(changes) {
-  if(!profile || saving || !hasWriteAccess())throw Error('Reconnect before saving settings.');const epoch=state.epoch;saving=true;
+  const epoch=state.epoch;
+  // Theme and settings merge into the latest profile, so they wait their turn. A prompt list is built from the current one, so it can't.
+  while(saving && !changes.prompts)await saving;
+  if(!profile || saving || epoch!==state.epoch || !hasWriteAccess())throw Error('Reconnect before saving settings.');
+  let done;saving=new Promise(r=>{done=r;});
   try{const saved=await api('/ui/profile',{method:'PUT',body:{...profile,...changes}});if(epoch!==state.epoch || !authorized())throw Error('Account changed.');profile=saved;renderPrompts();renderSettings();render();return saved;}
-  catch(e){throw Error(e.status===409?'Settings changed in another tab. Reconnect, then try again.':'Save not confirmed. Reconnect before trying again.');}finally{saving=false;}
+  catch(e){throw Error(e.status===409?'Settings changed in another tab. Reconnect, then try again.':'Save not confirmed. Reconnect before trying again.');}finally{saving=null;done();}
  }
  // ---- theme: account card select and Settings > Appearance stay in sync ----
  async function chooseTheme(value){applyTheme(value);try{localStorage.setItem('studio.theme',value);}catch{}syncTheme();if(profile)try{await save({theme:value});}catch(e){text('account-notice',e.message);text('settings-status',e.message);}}
@@ -81,9 +87,10 @@ export function setupProfiles({state,api,authorized,hasWriteAccess,text,render,a
  $('delete-prompt').onclick=()=>{const p=profile?.prompts.find(x=>x.id===$('prompt-id').value);if(p)remove(p);};
  $('prompt-form').onsubmit=async e=>{e.preventDefault();if(!profile||saving)return;const id=$('prompt-id').value||crypto.randomUUID(),p={id,title:$('prompt-title').value.trim(),text:$('prompt-text').value.trim()};if(!p.title||!p.text){text('prompt-form-status','Add a name and a prompt.');return;}const list=profile.prompts.some(x=>x.id===id)?profile.prompts.map(x=>x.id===id?p:x):[...profile.prompts,p];try{await save({prompts:list});$('prompts-dialog').close();text('prompt-status','Saved.');}catch(e){text('prompt-form-status',e.message);}};
  // ---- Settings page ----
- function renderSettings(){if(!profile)return;$('auto-start').checked=profile.autoStart;$('idle-minutes').value=profile.idleMinutes;syncTheme();}
+ function renderSettings(){if(!profile)return;if(edits===settled){$('auto-start').checked=profile.autoStart;$('idle-minutes').value=profile.idleMinutes;}syncTheme();}
+ for(const id of ['auto-start','idle-minutes'])$(id).addEventListener('input',()=>{edits++;});
  $('open-settings').onclick=()=>{$('account-card').hidden=true;$('account-button').setAttribute('aria-expanded','false');go('settings');};
- $('close-settings').onclick=()=>{renderSettings();text('settings-status','');};
- $('settings-form').onsubmit=async e=>{e.preventDefault();if(!profile){text('settings-status','Settings unavailable. Reconnect to retry.');return;}try{await save({autoStart:$('auto-start').checked,idleMinutes:Number($('idle-minutes').value)});text('settings-status','Saved.');render();}catch(e){text('settings-status',e.message);}};
- return {read,get autoStart(){return profile?.autoStart ?? false;},renderPrompts,clear(){profile=null;renderPrompts();for(const id of ['account-name','account-upn','account-org','account-notice','prompt-status','settings-status'])text(id,'');for(const id of ['account-avatar','card-avatar'])text(id,'?');$('org-name').hidden=true;$('prompt-picker').replaceChildren();$('prompt-picker').hidden=true;$('prompts-dialog').close();$('prompt-form').reset();$('prompt-id').value='';}};
+ $('close-settings').onclick=()=>{settled=edits;renderSettings();text('settings-status','');};
+ $('settings-form').onsubmit=async e=>{e.preventDefault();if(!profile){text('settings-status','Settings unavailable. Reconnect to retry.');return;}const saved=edits;try{await save({autoStart:$('auto-start').checked,idleMinutes:Number($('idle-minutes').value)});settled=saved;renderSettings();text('settings-status','Saved.');render();}catch(e){text('settings-status',e.message);}};
+ return {read,get autoStart(){return profile?.autoStart ?? false;},renderPrompts,clear(){profile=null;settled=edits;renderPrompts();for(const id of ['account-name','account-upn','account-org','account-notice','prompt-status','settings-status'])text(id,'');for(const id of ['account-avatar','card-avatar'])text(id,'?');$('org-name').hidden=true;$('prompt-picker').replaceChildren();$('prompt-picker').hidden=true;$('prompts-dialog').close();$('prompt-form').reset();$('prompt-id').value='';}};
 }

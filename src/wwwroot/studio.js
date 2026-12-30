@@ -1,8 +1,8 @@
 // Browser-only same-origin client. See INTEGRATION.md for the proposed BFF contract.
-import {viewerReason, viewerError} from "/viewer-reasons.js?v=fluent-20261228-1";
-import {setupProfiles} from "/profile-ui.js?v=fluent-20261228-1";
-import {setupAdmin} from "/admin-ui.js?v=fluent-20261228-1";
-import {setupShell, confirmDialog, el, icon, iconButton, sortableHeaders, compare} from "/shell.js?v=fluent-20261228-1";
+import {viewerReason, viewerError} from "/viewer-reasons.js?v=fluent-20261230-1";
+import {setupProfiles} from "/profile-ui.js?v=fluent-20261230-1";
+import {setupAdmin} from "/admin-ui.js?v=fluent-20261230-1";
+import {setupShell, confirmDialog, el, icon, iconButton, sortableHeaders, compare} from "/shell.js?v=fluent-20261230-1";
 const $ = (id) => document.getElementById(id);
 let shell = null, admin = null;
 let themeChoice = 'system';
