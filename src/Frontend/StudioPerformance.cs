@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
+using AgentHarness.Telemetry;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.StaticFiles;
@@ -34,7 +35,7 @@ internal static class StudioPerformance
         {
             var route = (ctx.GetEndpoint() as RouteEndpoint)?.RoutePattern.RawText ?? "/ui/unmatched";
             app.Logger.LogInformation("Studio route duration method={Method} route={Route} status={Status} elapsed_ms={ElapsedMs} streaming={Streaming}",
-                ctx.Request.Method, route, ctx.Response.StatusCode, Math.Round(Stopwatch.GetElapsedTime(start).TotalMilliseconds, 2),
+                LogSafe.Method(ctx.Request.Method), route, ctx.Response.StatusCode, Math.Round(Stopwatch.GetElapsedTime(start).TotalMilliseconds, 2),
                 ctx.Response.ContentType == "text/event-stream");
         }
     });

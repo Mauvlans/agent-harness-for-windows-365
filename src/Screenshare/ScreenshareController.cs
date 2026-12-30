@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
+using AgentHarness.Telemetry;
+
 namespace AgentHarness.Screenshare;
 
 /// <summary>
@@ -184,12 +186,12 @@ public sealed class ScreenshareController(
                 {
                     var lasted = t.RedeemedAt is { } r ? (int)(DateTimeOffset.UtcNow - r).TotalSeconds : -1;
                     logger.LogInformation("[Screenshare] view ended ticket={Ticket} oid={Oid} reason={Reason} visibility={Vis} lastedSec={Lasted}",
-                        Mask(body.Ticket), oid ?? "(cookie)", body.Reason ?? "(none)", body.Visibility ?? "(none)", lasted);
+                        Mask(body.Ticket), oid ?? "(cookie)", LogSafe.Text(body.Reason), LogSafe.Text(body.Visibility), lasted);
                 }
                 else
                 {
                     logger.LogInformation("[Screenshare] view {Status} ticket={Ticket} oid={Oid} sdk={Sdk}",
-                        m, Mask(body.Ticket), oid ?? "(cookie)", body.SdkStatus);
+                        m, Mask(body.Ticket), oid ?? "(cookie)", LogSafe.Text(body.SdkStatus));
                 }
             }
         }
@@ -225,5 +227,5 @@ public sealed class ScreenshareController(
     private bool IsDevBypass() =>
         env.IsDevelopment() && !string.IsNullOrWhiteSpace(_options.DevBypassOid);
 
-    private static string Mask(string ticket) => ScreenshareService.MaskTicket(ticket);
+    private static string Mask(string ticket) => LogSafe.Text(ScreenshareService.MaskTicket(ticket));
 }
