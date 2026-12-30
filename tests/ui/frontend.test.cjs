@@ -1268,8 +1268,11 @@ test("SSE renders plain text from the server and ignores old sequence or ended-s
     },
   });
   await second.goto(origin);
-  await second.getByText("Session ended", { exact: true }).waitFor();
+  // The fixture's event stream closes at once, so the status line soon reads "Connection interrupted".
+  // The stage title keeps the session's own state, and would change if the ended session were reopened.
+  await second.getByText("Cloud PC session ended", { exact: true }).waitFor();
   await second.waitForTimeout(150);
+  assert.equal(await second.locator("#stage-title").textContent(), "Cloud PC session ended");
   assert.equal(await second.locator("#stop").isDisabled(), true);
   await second.close();
 });
