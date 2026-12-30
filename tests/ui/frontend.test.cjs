@@ -1746,6 +1746,32 @@ test('Settings: theme cards follow the account menu, preferences save, and a con
   assert.equal(checks,1);
   await page.close();
 });
+test('Settings: a theme change still saving neither wipes unsaved edits nor blocks Save', async () => {
+  const page=await browser.newPage();await fixture(page);
+  let profile={theme:'light',autoStart:true,idleMinutes:15,prompts:[],version:0};const puts=[];let release;const stalled=new Promise(r=>release=r);
+  await page.route('**/ui/profile',async r=>{
+    if(r.request().method()==='PUT'){const body=r.request().postDataJSON();puts.push(body);if(puts.length===1)await stalled;profile={...body,version:profile.version+1};}
+    return r.fulfill({json:profile});
+  });
+  await page.goto(origin+'#settings');await page.waitForFunction(()=>document.querySelector('#idle-minutes').value==='15'&&!document.querySelector('#nav-prompts-count').hidden);
+  await page.locator('label.theme-card',{hasText:'Dark'}).click();
+  await page.locator('#idle-minutes').fill('30');await page.locator('#auto-start').uncheck();
+  await page.getByRole('button',{name:'Save settings'}).click();
+  release();
+  await page.getByText('Saved.',{exact:true}).waitFor({timeout:5000});
+  assert.equal(puts.length,2);
+  assert.deepEqual(puts[1],{theme:'dark',autoStart:false,idleMinutes:30,prompts:[],version:1});
+  assert.equal(await page.locator('#idle-minutes').inputValue(),'30');
+  // Edits made but not saved also survive a theme change, until Close discards them.
+  await page.locator('#idle-minutes').fill('45');await page.locator('label.theme-card',{hasText:'Light'}).click();
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+  while(puts.length<3)await page.waitForTimeout(20);await page.waitForTimeout(100);
+  assert.equal(puts[2].idleMinutes,30);
+  assert.equal(await page.locator('#idle-minutes').inputValue(),'45');
+  await page.locator('#close-settings').click();
+  assert.equal(await page.locator('#idle-minutes').inputValue(),'30');
+  await page.close();
+});
 // Optional visual record of every page in both themes: UI_SCREENSHOTS=<dir>
 if (process.env.UI_SCREENSHOTS) for (const theme of ['light','dark']) for (const width of [1440,390]) test(`screenshots: every page in ${theme} at ${width}px`, async () => {
   const page=await browser.newPage({viewport:{width,height:width===1440?900:844},colorScheme:theme});

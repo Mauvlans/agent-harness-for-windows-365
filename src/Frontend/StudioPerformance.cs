@@ -47,5 +47,5 @@ internal static class StudioPerformance
         var versioned = request.Query["v"].Count == 1 && request.Query["v"] == AssetVersion && ext is ".js" or ".css";
         ctx.Context.Response.Headers.CacheControl = versioned ? "public, max-age=31536000, immutable" : "no-cache";
     }
-    internal const string AssetVersion = "fluent-20261228-1";
+    internal const string AssetVersion = "fluent-20261230-1";
 }

@@ -1,5 +1,5 @@
 // Presenters (who may use Agent Harness) and Settings > Connections. Data comes from the server; the browser only renders it.
-import { el, icon, iconButton, initials, sortableHeaders, compare, confirmDialog } from "/shell.js?v=fluent-20261228-1";
+import { el, icon, iconButton, initials, sortableHeaders, compare, confirmDialog } from "/shell.js?v=fluent-20261230-1";
 
 const DIRECTORY_HELP = {
   directory_permission_missing: "People search isn't enabled for this Agent Harness yet. Run the installer's update once (deploy.ps1 -Update or deploy.sh --update) to grant it.",
